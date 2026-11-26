@@ -40,3 +40,13 @@ For maintainers with the original final-test folder, the following command copie
 ```sh
 python prepare_dataset.py --source "Final Tests Max and Min Glass ITO ST Opaque" --data dataset
 ```
+
+## Export all frames and build the Zenodo archive
+
+The release archive includes 10,527 full-resolution RGB PNGs from all 25 final-series videos. The 24 analyzed recordings account for 9,991 frames. The uncertain additional recording contributes 536. The top-level frame index records the original integer presentation timestamp and rational time base, the zero-based frame number, inclusion flag, relative PNG path and SHA-256 checksum. Images are grouped under `frames/config_<number>/<sample>/<repeat_or_uncertain>_<recording_id>/`.
+
+To rebuild the archive from the unpacked dataset, use a new output path. The packager reads the recordings, metadata and analysis, decodes every frame into an RGB PNG and verifies each archived file against its SHA-256 digest. It skips the previously exported frame folders and rebuilds them directly from the MP4s.
+
+```sh
+python package_release.py --data dataset --output PSC_FLIR_flash_dataset_v1.1.0.zip
+```
